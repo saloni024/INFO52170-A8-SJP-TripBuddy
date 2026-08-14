@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Food Expenses</h2>
+
+<div class="alert {{ 'alert-danger' if trip.total_food_spent > trip.food_budget else 'alert-info' }}">
+  Spent <strong>${{ "%.2f"|format(trip.total_food_spent) }}</strong>
+  of <strong>${{ "%.2f"|format(trip.food_budget) }}</strong> food budget
+  (${{ "%.2f"|format(trip.food_budget_remaining) }} remaining).
+</div>
+
+<form method="post" class="row g-2 align-items-end mb-4">
+  <div class="col-md-3">
+    <label class="form-label">Description</label>
+    <input type="text" class="form-control" name="description" required placeholder="e.g. Lunch">
+  </div>
+  <div class="col-md-2">
+    <label class="form-label">Cost ($)</label>
+    <input type="number" step="0.01" class="form-control" name="cost" required>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label">Date</label>
+    <input type="date" class="form-control" name="date">
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Restaurant (optional)</label>
+    <select name="restaurant_id" class="form-select">
+      <option value="">-- none --</option>
+      {% for r in trip.restaurants %}
+      <option value="{{ r.id }}">{{ r.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-primary w-100">Add</button>
+  </div>
+</form>
+
+<table class="table">
+  <thead><tr><th>Date</th><th>Description</th><th>Restaurant</th><th>Cost</th><th></th></tr></thead>
+  <tbody>
+    {% for e in trip.expenses %}
+    <tr>
+      <td>{{ e.date }}</td>
+      <td>{{ e.description }}</td>
+      <td>{{ e.restaurant.name if e.restaurant else "-" }}</td>
+      <td>${{ "%.2f"|format(e.cost) }}</td>
+      <td>
+        <form action="{{ url_for('expense_delete', expense_id=e.id) }}" method="post">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
