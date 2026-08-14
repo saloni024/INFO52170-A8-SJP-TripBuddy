@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ trip.name }}</h1>
+<p class="text-muted">{{ trip.destination }} &middot; {{ trip.start_date }} &rarr; {{ trip.end_date }}</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <h6>Trip Budget</h6>
+      <p class="fs-5">${{ "%.2f"|format(trip.budget) }}</p>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <h6>Food Budget Remaining</h6>
+      <p class="fs-5">${{ "%.2f"|format(trip.food_budget_remaining) }}</p>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <h6>Restaurants Saved</h6>
+      <p class="fs-5">{{ trip.restaurants|length }}</p>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <h6>Itinerary Items</h6>
+      <p class="fs-5">{{ trip.itinerary_items|length }}</p>
+    </div></div>
+  </div>
+</div>
+
+<a href="{{ url_for('trip_edit', trip_id=trip.id) }}" class="btn btn-outline-secondary">Edit Trip</a>
+<form action="{{ url_for('trip_delete', trip_id=trip.id) }}" method="post" class="d-inline"
+      onsubmit="return confirm('Delete this trip?');">
+  <button type="submit" class="btn btn-outline-danger">Delete Trip</button>
+</form>
+{% endblock %}
