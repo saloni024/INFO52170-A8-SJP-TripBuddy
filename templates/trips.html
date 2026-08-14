@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">All Trips</h1>
+<a href="{{ url_for('trip_new') }}" class="btn btn-primary mb-3">+ New Trip</a>
+
+<table class="table table-striped">
+  <thead>
+    <tr><th>Name</th><th>Destination</th><th>Dates</th><th>Budget</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for trip in trips %}
+    <tr>
+      <td><a href="{{ url_for('trip_detail', trip_id=trip.id) }}">{{ trip.name }}</a></td>
+      <td>{{ trip.destination }}</td>
+      <td>{{ trip.start_date }} &rarr; {{ trip.end_date }}</td>
+      <td>${{ "%.2f"|format(trip.budget) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
