@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">{{ "Edit Trip" if trip else "New Trip" }}</h1>
+
+<form method="post" class="col-md-6">
+  <div class="mb-3">
+    <label class="form-label">Trip name</label>
+    <input type="text" class="form-control" name="name" required
+           value="{{ trip.name if trip else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Destination</label>
+    <input type="text" class="form-control" name="destination" required
+           value="{{ trip.destination if trip else '' }}">
+  </div>
+  <div class="row">
+    <div class="col mb-3">
+      <label class="form-label">Start date</label>
+      <input type="date" class="form-control" name="start_date" required
+             value="{{ trip.start_date if trip else '' }}">
+    </div>
+    <div class="col mb-3">
+      <label class="form-label">End date</label>
+      <input type="date" class="form-control" name="end_date" required
+             value="{{ trip.end_date if trip else '' }}">
+    </div>
+  </div>
+  <div class="row">
+    <div class="col mb-3">
+      <label class="form-label">Trip budget ($)</label>
+      <input type="number" step="0.01" class="form-control" name="budget"
+             value="{{ trip.budget if trip else 0 }}">
+    </div>
+    <div class="col mb-3">
+      <label class="form-label">Food budget ($)</label>
+      <input type="number" step="0.01" class="form-control" name="food_budget"
+             value="{{ trip.food_budget if trip else 0 }}">
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Save Trip</button>
+</form>
+{% endblock %}
