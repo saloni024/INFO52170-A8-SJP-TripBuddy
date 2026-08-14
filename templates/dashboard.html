@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">Dashboard</h1>
+
+{% if not trips %}
+  <p>No trips yet. <a href="{{ url_for('trip_new') }}">Create your first trip</a>.</p>
+{% else %}
+  <div class="row g-3">
+    {% for trip in trips %}
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ trip.name }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ trip.destination }}</h6>
+          <p class="card-text small">{{ trip.start_date }} &rarr; {{ trip.end_date }}</p>
+          <ul class="list-unstyled small mb-3">
+            <li><strong>Trip budget:</strong> ${{ "%.2f"|format(trip.budget) }}</li>
+            <li><strong>Food budget:</strong> ${{ "%.2f"|format(trip.food_budget) }}
+              (spent ${{ "%.2f"|format(trip.total_food_spent) }})</li>
+            <li><strong>Restaurants saved:</strong> {{ trip.restaurants|length }}</li>
+            <li><strong>Packing progress:</strong>
+              {{ trip.packing_items|selectattr("packed")|list|length }}/{{ trip.packing_items|length }}
+            </li>
+          </ul>
+          <a href="{{ url_for('trip_detail', trip_id=trip.id) }}" class="btn btn-sm btn-primary">Open</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}
