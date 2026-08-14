@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Packing Checklist</h2>
+
+<form method="post" class="row g-2 mb-4">
+  <div class="col-md-8">
+    <input type="text" class="form-control" name="item" placeholder="e.g. Passport" required>
+  </div>
+  <div class="col-md-4">
+    <button type="submit" class="btn btn-primary w-100">Add Item</button>
+  </div>
+</form>
+
+<ul class="list-group">
+  {% for item in trip.packing_items %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    <form action="{{ url_for('packing_toggle', item_id=item.id) }}" method="post" class="d-inline">
+      <button type="submit" class="btn btn-sm {{ 'btn-success' if item.packed else 'btn-outline-secondary' }}">
+        {{ '✔ Packed' if item.packed else 'Mark packed' }}
+      </button>
+    </form>
+    <span class="flex-grow-1 mx-3 {{ 'text-decoration-line-through text-muted' if item.packed else '' }}">
+      {{ item.item }}
+    </span>
+    <form action="{{ url_for('packing_delete', item_id=item.id) }}" method="post">
+      <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
